@@ -284,11 +284,12 @@ export default function Shop() {
                 {visibleProducts.length === 1 ? "" : "s"} found
               </p>
 
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {currentProducts.map((product) => (
                   <ProductCard
                     key={product.id ?? product.name}
                     product={product}
+                    compact
                   />
                 ))}
               </div>

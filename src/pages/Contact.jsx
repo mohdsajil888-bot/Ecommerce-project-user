@@ -290,6 +290,7 @@
 
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { apiRequest } from "../services/api";
 
 import {
   Mail,
@@ -314,19 +315,24 @@ export default function Contact() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Frontend preview only.
-    // Connect an email service or backend to actually send messages.
-    toast.success("Your message has been submitted successfully!");
+    try {
+      await apiRequest("/messages", {
+        method: "POST",
+        body: JSON.stringify({
+          ...form,
+          status: "unread",
+          createdAt: new Date().toISOString(),
+        }),
+      });
 
-    setForm({
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    });
+      toast.success("Your message has been submitted successfully!");
+      setForm({ name: "", email: "", subject: "", message: "" });
+    } catch (error) {
+      toast.error(error.message || "Could not submit your message.");
+    }
   };
 
   return (

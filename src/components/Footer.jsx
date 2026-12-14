@@ -78,7 +78,6 @@ export default function Footer() {
             <ul className="space-y-4 text-sm text-gray-400">
               <li><Link to="/" className="transition hover:text-amber-400">Home</Link></li>
               <li><Link to="/shop" className="transition hover:text-amber-400">Shop</Link></li>
-              <li><Link to="/collections" className="transition hover:text-amber-400">Collections</Link></li>
               <li><Link to="/about" className="transition hover:text-amber-400">About Us</Link></li>
               <li><Link to="/contact" className="transition hover:text-amber-400">Contact</Link></li>
             </ul>

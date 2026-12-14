@@ -483,7 +483,7 @@ import toast from "react-hot-toast";
 import { addToCart } from "../features/cart/cartSlice";
 import { toggleWishlist } from "../features/wishlist/wishlistSlice";
 
-export default function ProductCard({ product, onAddToCart }) {
+export default function ProductCard({ product, onAddToCart, compact = false }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
@@ -585,14 +585,16 @@ export default function ProductCard({ product, onAddToCart }) {
           type="button"
           onClick={handleWishlist}
           aria-label="Toggle wishlist"
-          className={`absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-md transition ${
+          className={`absolute flex items-center justify-center rounded-full backdrop-blur-md transition ${
+            compact ? "right-3 top-3 h-9 w-9" : "right-4 top-4 h-10 w-10"
+          } ${
             isWishlisted
               ? "bg-red-500 text-white"
               : "bg-black/50 text-white hover:bg-red-500"
           }`}
         >
           <Heart
-            size={19}
+            size={compact ? 17 : 19}
             fill={isWishlisted ? "currentColor" : "none"}
           />
         </button>
@@ -600,7 +602,11 @@ export default function ProductCard({ product, onAddToCart }) {
         {/* VIEW DETAILS */}
         <Link
           to={`/product/${product.id}`}
-          className="absolute bottom-4 left-1/2 flex -translate-x-1/2 translate-y-5 items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+          className={`absolute left-1/2 flex -translate-x-1/2 translate-y-5 items-center gap-2 whitespace-nowrap rounded-full bg-white font-semibold text-black opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 ${
+            compact
+              ? "bottom-3 px-4 py-2 text-xs"
+              : "bottom-4 px-5 py-2.5 text-sm"
+          }`}
         >
           <Eye size={16} />
           View Details
@@ -608,25 +614,37 @@ export default function ProductCard({ product, onAddToCart }) {
       </div>
 
       {/* PRODUCT INFORMATION */}
-      <div className="p-5">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-500">
+      <div className={compact ? "p-3" : "p-5"}>
+        <p className={`font-semibold uppercase text-amber-500 ${
+          compact
+            ? "mb-1 text-[10px] tracking-[0.16em]"
+            : "mb-2 text-xs tracking-[0.2em]"
+        }`}>
           {product.category || "Lindt Special"}
         </p>
 
         <Link to={`/product/${product.id}`}>
-          <h3 className="line-clamp-1 text-xl font-semibold transition hover:text-amber-400">
+          <h3
+            className={`font-semibold transition hover:text-amber-400 ${
+              compact ? "line-clamp-2 text-base" : "line-clamp-1 text-xl"
+            }`}
+          >
             {product.name}
           </h3>
         </Link>
 
-        <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-6 text-white/50">
+        <p className={`line-clamp-2 text-white/50 ${
+          compact
+            ? "mt-1 min-h-0 text-xs leading-5"
+            : "mt-2 min-h-10 text-sm leading-6"
+        }`}>
           {product.description ||
             "Discover our delicious handcrafted chocolate."}
         </p>
 
         {/* PRICE */}
-        <div className="mt-4 flex items-center gap-3">
-          <span className="text-xl font-bold text-amber-400">
+        <div className={`flex items-center gap-3 ${compact ? "mt-2" : "mt-4"}`}>
+          <span className={`${compact ? "text-lg" : "text-xl"} font-bold text-amber-400`}>
             ₹{Number(product.price).toLocaleString("en-IN")}
           </span>
 
@@ -639,7 +657,7 @@ export default function ProductCard({ product, onAddToCart }) {
         </div>
 
         {/* STOCK STATUS */}
-        <div className="mt-4 flex items-center gap-2">
+        <div className={`flex items-center gap-2 ${compact ? "mt-2" : "mt-4"}`}>
           {isOutOfStock ? (
             <>
               <AlertCircle size={16} className="text-red-400" />
@@ -669,7 +687,9 @@ export default function ProductCard({ product, onAddToCart }) {
           type="button"
           onClick={handleAddToCart}
           disabled={isOutOfStock}
-          className={`mt-5 flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-semibold text-white transition ${
+          className={`flex w-full items-center justify-center gap-2 rounded-full px-5 font-semibold text-white transition ${
+            compact ? "mt-3 py-2 text-xs" : "mt-5 py-3"
+          } ${
             isOutOfStock
               ? "cursor-not-allowed bg-gray-700 text-gray-400"
               : "bg-amber-600 hover:bg-amber-500"

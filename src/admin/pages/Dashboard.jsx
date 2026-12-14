@@ -4,9 +4,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../../features/products/productsSlice";
 import { fetchOrders } from "../../features/orders/ordersSlice";
 import { apiRequest } from "../../services/api";
+import AdminMessages from "./AdminMessages";
 
 import {
-  Package,
   Users,
   ShoppingBag,
   IndianRupee,
@@ -444,6 +444,8 @@ export default function Dashboard() {
         </div>
       </section>
 
+      <AdminMessages />
+
       {/* ORDER STATUS AND BEST SELLERS */}
       <div className="grid gap-6 xl:grid-cols-2">
 
@@ -791,6 +793,7 @@ export default function Dashboard() {
           )}
         </section>
       </div>
+
     </div>
   );
 }

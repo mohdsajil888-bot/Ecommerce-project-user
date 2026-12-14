@@ -8,5 +8,10 @@ export const updateOrderStatus = (id, status) =>
     method: "PATCH",
     body: JSON.stringify({ status }),
   });
+export const updateOrderItems = (id, items, total) =>
+  apiRequest(`/orders/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    body: JSON.stringify({ items, total }),
+  });
 export const deleteOrder = (id) =>
   apiRequest(`/orders/${id}`, { method: "DELETE" });

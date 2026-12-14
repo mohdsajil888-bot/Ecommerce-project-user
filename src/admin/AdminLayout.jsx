@@ -8,10 +8,8 @@ import { logout, selectAuthUser } from "../features/auth/authSlice";
 import {
   LayoutDashboard,
   Package,
-  ArchiveRestore,
   Users,
   ClipboardList,
-  Settings,
   LogOut,
   Store,
   ChevronRight,
@@ -31,11 +29,6 @@ const links = [
     icon: Package,
   },
   {
-    to: "/admin/deleted-products",
-    label: "Deleted Products",
-    icon: ArchiveRestore,
-  },
-  {
     to: "/admin/users",
     label: "Users",
     icon: Users,
@@ -44,11 +37,6 @@ const links = [
     to: "/admin/orders",
     label: "Orders",
     icon: ClipboardList,
-  },
-  {
-    to: "/admin/settings",
-    label: "Settings",
-    icon: Settings,
   },
   {
     to: "/admin/profile",

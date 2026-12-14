@@ -55,7 +55,6 @@ export default function Navbar() {
     { name: "Home", to: "/" },
     { name: "Shop", to: "/shop" },
     { name: "About", to: "/about" },
-    { name: "Collections", to: "/collections" },
     { name: "Contact", to: "/contact" },
   ];
 
@@ -158,7 +157,7 @@ export default function Navbar() {
   };
 
   return (
-    <div className="fixed top-5 left-1/2 z-50 flex w-[1110px] max-w-[98vw] -translate-x-1/2 items-center justify-between gap-4 rounded-2xl border border-white/30 bg-white/[0.12] px-5 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.25)] ring-1 ring-white/10 backdrop-blur-[35px]">
+    <div className="fixed top-5 left-1/2 z-50 flex w-[950px] max-w-[98vw] -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border border-white/30 bg-white/[0.12] px-4 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.25)] ring-1 ring-white/10 backdrop-blur-[35px]">
 
       {/* LOGO */}
       <div className="relative -left-7 flex w-36 shrink-0 items-center justify-center">
@@ -166,7 +165,7 @@ export default function Navbar() {
           <img
             src="/logo.png"
             alt="Lindt Logo"
-            className="h-12 w-auto object-contain"
+            className="h-10 w-auto object-contain"
           />
         </Link>
       </div>
@@ -175,10 +174,10 @@ export default function Navbar() {
       <nav
         onMouseEnter={() => setExpanded(true)}
         onMouseLeave={() => setExpanded(false)}
-        className={`relative flex shrink-0 items-center gap-3 overflow-visible rounded-full border border-white/25 bg-white/[0.14] px-4 py-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] backdrop-blur-2xl transition-all duration-500 ${
+        className={`relative flex shrink-0 items-center justify-between gap-2 overflow-visible rounded-full border border-white/25 bg-white/[0.14] px-3 py-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] backdrop-blur-2xl transition-all duration-500 ${
           expanded
-            ? "w-[590px] px-5 py-3"
-            : "w-[505px]"
+            ? "w-[490px] px-4 py-3"
+            : "w-[410px]"
         }`}
       >
         <div className="relative -left-2 flex shrink-0 items-center gap-0.5">
@@ -188,7 +187,7 @@ export default function Navbar() {
               to={link.to}
               end={link.to === "/"}
               className={({ isActive }) =>
-                `whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-all duration-300 ${
+                `whitespace-nowrap rounded-full px-2 py-2 text-sm font-medium transition-all duration-300 ${
                   isActive
                     ? "bg-amber-500 text-black shadow-md shadow-amber-500/20"
                     : "text-white hover:bg-white hover:text-black"
@@ -207,8 +206,8 @@ export default function Navbar() {
         >
           <form
             onSubmit={handleSearch}
-            className={`flex h-9 items-center rounded-full border border-white/20 bg-white/10 px-3 transition-all duration-500 ${
-              expanded ? "w-52" : "w-32"
+            className={`flex h-9 items-center rounded-full border border-white/20 bg-white/10 px-2.5 transition-all duration-500 ${
+              expanded ? "w-48" : "w-28"
             }`}
           >
             <button
@@ -216,7 +215,7 @@ export default function Navbar() {
               aria-label="Search"
               className="shrink-0 text-white"
             >
-              <Search size={17} />
+              <Search size={16} />
             </button>
 
             <input
@@ -231,7 +230,7 @@ export default function Navbar() {
               placeholder={
                 expanded ? "Search products..." : "Search..."
               }
-              className="ml-2 w-full min-w-0 bg-transparent text-sm text-white outline-none placeholder:text-white/60"
+              className="ml-1.5 w-full min-w-0 bg-transparent text-sm text-white outline-none placeholder:text-white/60"
             />
 
             {searchValue && (
@@ -314,7 +313,7 @@ export default function Navbar() {
           }
           className="relative rounded-full p-2 text-white transition hover:bg-white hover:text-black"
         >
-          <Heart size={20} />
+          <Heart size={18} />
 
           {wishlistCount > 0 && (
             <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-black">
@@ -332,7 +331,7 @@ export default function Navbar() {
           }
           className="relative rounded-full p-2 text-white transition hover:bg-white hover:text-black"
         >
-          <ShoppingCart size={20} />
+          <ShoppingCart size={18} />
 
           {cartCount > 0 && (
             <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-black">
@@ -351,7 +350,7 @@ export default function Navbar() {
           }
           className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition hover:bg-white hover:text-black"
         >
-          <UserRound size={19} />
+          <UserRound size={17} />
         </button>
 
         {/* MORE MENU */}
@@ -365,7 +364,7 @@ export default function Navbar() {
               showMore ? "rotate-90 bg-white text-black" : ""
             }`}
           >
-            <MoreHorizontal size={22} />
+            <MoreHorizontal size={20} />
           </button>
 
           {showMore && (

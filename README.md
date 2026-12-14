@@ -39,7 +39,6 @@ Open the local URL printed by Vite (usually http://localhost:5173).
 - Admin products: http://localhost:5173/admin/products
 - Admin users: http://localhost:5173/admin/users
 - Admin orders: http://localhost:5173/admin/orders
-- Admin settings: http://localhost:5173/admin/settings
 
 ## Local demo admin account
 - Email: admin@lindt.com
@@ -51,5 +50,7 @@ The demo admin record is in the `admins` collection in `db.json`.
 - The original customer-side pages, product records, users, carts, wishlists and orders have been retained.
 - The admin panel uses the same `db.json` and API on port 3000.
 - Admin product operations create, update and delete records in `products`.
+- Contact form submissions are saved in `messages` and can be reviewed on the admin dashboard.
+- Product categories are managed from the admin Products page and stored in `categories`.
 - Admin user blocking writes an `isBlocked` flag to the user record. The customer login flow must also check that flag before allowing a blocked account to sign in.
 - This is a local learning/demo setup. JSON Server and plain-text demo credentials are not production authentication or security. A production deployment needs server-side authentication, authorization and password hashing.

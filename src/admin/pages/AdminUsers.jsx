@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { apiRequest } from "../../services/api";
+import { getOrders } from "../../services/orderService";
 import { BLOCK_SIGNAL_KEY } from "../../hooks/useBlockCheck";
 import {
   Search,
@@ -15,6 +16,7 @@ import {
 
 export default function AdminUsers() {
   const [users, setUsers] = useState([]);
+  const [orders, setOrders] = useState([]);
   const [query, setQuery] = useState("");
   const [deletingId, setDeletingId] = useState(null);
   const [updatingId, setUpdatingId] = useState(null);
@@ -23,28 +25,33 @@ export default function AdminUsers() {
   const [confirmAction, setConfirmAction] = useState(null);
   const [processing, setProcessing] = useState(false);
 
-  const load = async () => {
-    try {
-      const data = await apiRequest("/users");
-      setUsers(Array.isArray(data) ? data : []);
-    } catch (error) {
-      toast.error(error.message || "Could not load users");
-    }
-  };
-
   useEffect(() => {
     let active = true;
 
-    const loadInitialUsers = async () => {
-      try {
-        const data = await apiRequest("/users");
-        if (active) setUsers(Array.isArray(data) ? data : []);
-      } catch (error) {
-        if (active) toast.error(error.message || "Could not load users");
+    const loadInitialData = async () => {
+      const [usersResult, ordersResult] = await Promise.allSettled([
+        apiRequest("/users"),
+        getOrders(),
+      ]);
+
+      if (!active) return;
+
+      if (usersResult.status === "fulfilled") {
+        setUsers(Array.isArray(usersResult.value) ? usersResult.value : []);
+      } else {
+        toast.error(usersResult.reason?.message || "Could not load users");
+      }
+
+      if (ordersResult.status === "fulfilled") {
+        setOrders(Array.isArray(ordersResult.value) ? ordersResult.value : []);
+      } else {
+        toast.error(
+          ordersResult.reason?.message || "Could not load order counts"
+        );
       }
     };
 
-    loadInitialUsers();
+    loadInitialData();
 
     return () => {
       active = false;
@@ -212,11 +219,12 @@ export default function AdminUsers() {
 
       {/* USERS TABLE */}
       <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#1b130e]">
-        <table className="w-full min-w-[760px] text-left text-sm">
+        <table className="w-full min-w-[860px] text-left text-sm">
           <thead className="text-stone-400">
             <tr>
               <th className="p-4">Customer</th>
               <th className="p-4">Email</th>
+              <th className="p-4">Orders</th>
               <th className="p-4">Status</th>
               <th className="p-4">Actions</th>
             </tr>
@@ -240,6 +248,16 @@ export default function AdminUsers() {
 
                 <td className="p-4 text-stone-400">
                   {user.email}
+                </td>
+
+                <td className="p-4">
+                  {orders.filter(
+                    (order) =>
+                      String(order.userId) === String(user.id) ||
+                      (user.email &&
+                        String(order.userId).toLowerCase() ===
+                          user.email.toLowerCase())
+                  ).length}
                 </td>
 
                 <td className="p-4">

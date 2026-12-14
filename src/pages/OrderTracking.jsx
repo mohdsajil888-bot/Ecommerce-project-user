@@ -106,12 +106,17 @@ export default function OrderTracking() {
       return;
     }
 
-    const refreshOrders = () => {
-      dispatch(fetchOrders());
+    const refreshOrders = (showError = false) => {
+      const request = dispatch(fetchOrders());
+      if (showError) {
+        request.unwrap().catch((fetchError) => {
+          toast.error(fetchError || "Unable to load your orders.");
+        });
+      }
     };
 
     // Always fetch fresh order statuses when visiting Order Tracking
-    refreshOrders();
+    refreshOrders(true);
 
     // Refresh when returning to this tab or when admin updates orders in another tab
     const handleVisibilityOrFocus = () => {
@@ -144,13 +149,6 @@ export default function OrderTracking() {
     };
   }, [user, navigate, dispatch]);
 
-  // SHOW ERROR TOAST WHEN ORDER FETCHING FAILS
-  useEffect(() => {
-    if (status === "failed" && error) {
-      toast.error(error || "Unable to load your orders.");
-    }
-  }, [status, error]);
-
   const orders = useMemo(
     () =>
       allOrders
@@ -176,7 +174,11 @@ export default function OrderTracking() {
   );
 
   const handleRetry = () => {
-    dispatch(fetchOrders());
+    dispatch(fetchOrders())
+      .unwrap()
+      .catch((fetchError) => {
+        toast.error(fetchError || "Unable to load your orders.");
+      });
   };
 
   return (

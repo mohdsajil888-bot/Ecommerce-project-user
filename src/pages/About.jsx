@@ -34,28 +34,28 @@ export default function About() {
   ];
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#090807] text-white">
+    <main className="min-h-screen overflow-hidden bg-[#090807] text-[#f5efe7]">
 
       {/* EDITORIAL INTRO */}
       <section className="px-6 pb-20 pt-40 md:px-16 lg:px-24">
         <div className="mx-auto max-w-7xl">
 
-          <p className="mb-7 text-xs uppercase tracking-[0.5em] text-amber-500">
+          <p className="mb-7 text-xs uppercase tracking-[0.35em] text-amber-400">
             The Story Behind Every Bite
           </p>
 
           <div className="grid gap-10 md:grid-cols-12 md:items-end">
 
             <div className="md:col-span-8">
-              <h1 className="text-5xl font-light leading-[1.1] md:text-7xl lg:text-8xl">
+              <h1 className="font-serif text-5xl font-normal leading-[1.04] tracking-tight md:text-7xl lg:text-8xl">
                 More Than
                 <br />
-                Just <span className="font-serif italic text-amber-400">Chocolate.</span>
+                Just <span className="italic text-amber-300">Chocolate.</span>
               </h1>
             </div>
 
             <div className="md:col-span-4">
-              <p className="max-w-sm text-sm leading-8 text-gray-400">
+              <p className="max-w-sm text-[15px] leading-8 text-stone-300/75">
                 We believe the sweetest moments are the ones
                 we share. Our passion is creating chocolate
                 experiences that make those moments memorable.
@@ -64,12 +64,13 @@ export default function About() {
 
           </div>
 
-          <div className="mt-14 overflow-hidden rounded-3xl">
+          <div className="group relative mt-14 overflow-hidden rounded-[2rem] border border-white/10">
             <img
               src="https://i.pinimg.com/1200x/02/8a/46/028a46661f6e29d57819ea0433c2ab6c.jpg"
               alt="Premium chocolate pieces and chocolate creations"
-              className="h-[300px] w-full object-cover md:h-[480px]"
+              className="h-[300px] w-full object-cover transition duration-1000 group-hover:scale-[1.02] md:h-[480px]"
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#090807]/45 via-transparent to-white/[0.04]" />
           </div>
 
         </div>
@@ -84,11 +85,11 @@ export default function About() {
 
             <div className="absolute -left-5 -top-5 h-full w-full rounded-3xl border border-amber-500/20" />
 
-            <div className="relative h-[450px] overflow-hidden rounded-3xl">
+            <div className="relative h-[450px] overflow-hidden rounded-[2rem]">
               <img
-                src="https://www.kunafatales.com/assets/hero-kunafa-bar-DlcAGYKJ.jpg"
-                alt="Pistachio and chocolate creation"
-                className="h-full w-full object-cover transition duration-700 hover:scale-105"
+                src="/chocolate-2.png"
+                alt="Pistachio kunafa chocolate bites"
+                className="h-full w-full object-cover transition duration-1000 group-hover:scale-[1.03]"
               />
             </div>
 
@@ -106,25 +107,25 @@ export default function About() {
           {/* STORY TEXT */}
           <div className="pt-8 md:pt-0">
 
-            <p className="mb-5 text-xs uppercase tracking-[0.4em] text-amber-500">
+            <p className="mb-5 text-xs uppercase tracking-[0.35em] text-amber-400">
               Who We Are
             </p>
 
-            <h2 className="text-4xl font-light leading-tight md:text-5xl">
+            <h2 className="font-serif text-4xl font-normal leading-[1.12] tracking-tight md:text-5xl">
               A Passion for Chocolate,
               <br />
-              <span className="font-serif italic text-amber-400">
+              <span className="italic text-amber-300">
                 A Taste of Happiness.
               </span>
             </h2>
 
-            <p className="mt-8 leading-8 text-gray-400">
+            <p className="mt-8 leading-8 text-stone-300/75">
               We believe chocolate is more than just a sweet
               treat. It is a way to celebrate special moments,
               share happiness and create unforgettable memories.
             </p>
 
-            <p className="mt-5 leading-8 text-gray-400">
+            <p className="mt-5 leading-8 text-stone-300/75">
               From rich chocolate creations to delightful
               pistachio kunafa combinations and crunchy treats,
               our collection is designed to make every moment
@@ -172,7 +173,7 @@ export default function About() {
                 What Makes Us Different
               </p>
 
-              <h2 className="text-4xl font-light md:text-5xl">
+              <h2 className="font-serif text-4xl font-normal tracking-tight md:text-5xl">
                 Our Philosophy.
               </h2>
             </div>
@@ -202,7 +203,7 @@ export default function About() {
                   </span>
                 </div>
 
-                <h3 className="text-xl font-semibold transition group-hover:text-amber-400">
+                <h3 className="font-serif text-2xl font-medium transition group-hover:text-amber-300">
                   {value.title}
                 </h3>
 
@@ -229,11 +230,11 @@ export default function About() {
                 A Little More Happiness
               </p>
 
-              <h2 className="text-4xl font-light leading-tight md:text-6xl">
+              <h2 className="font-serif text-4xl font-normal leading-[1.1] tracking-tight md:text-6xl">
                 Every Moment
                 <br />
                 Deserves a
-                <span className="font-serif italic text-amber-400">
+                <span className="italic text-amber-300">
                   {" "}Sweet Touch.
                 </span>
               </h2>
@@ -246,14 +247,14 @@ export default function About() {
 
               <Link
                 to="/shop"
-                className="mt-9 inline-flex items-center gap-3 rounded-full bg-orange-600 px-8 py-4 text-sm font-semibold transition hover:bg-orange-500"
+                className="mt-9 inline-flex items-center gap-3 rounded-full border border-amber-300/30 bg-amber-500 px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#1a1008] transition hover:bg-amber-400"
               >
                 Discover Our Collection
                 <ArrowUpRight size={19} />
               </Link>
             </div>
 
-            <div className="h-[380px] overflow-hidden rounded-3xl md:h-[470px]">
+            <div className="group h-[380px] overflow-hidden rounded-[2rem] border border-white/10 md:h-[470px]">
               <img
                 src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1200&q=90"
                 alt="Assorted premium chocolate treats"

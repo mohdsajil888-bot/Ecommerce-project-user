@@ -1,13 +1,10 @@
-
+import { apiRequest } from '../services/api'
+import {useState} from 'react'
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { logout } from "../features/auth/authSlice";
 import {
   UserRound,
-  Heart,
-  ShoppingCart,
-  Settings,
-  Package,
   LogOut,
   ArrowRight,
   Mail,
@@ -24,7 +21,30 @@ export default function Profile() {
   const name = user?.name || user?.username || "Lindt Customer";
   const email = user?.email || "No email available";
   const initial = name.charAt(0).toUpperCase();
-
+  const [currentPassword,setCurrentPassword]=useState("")
+  const [newPassword,setNewPassword]=useState("")
+  const [confirmPassword,setConfirmPassword]=useState("")
+  const savePassword=async(e)=>{
+    e.preventDefault();
+    try{  
+    const path=`/users/${user.id}`
+    const account=await apiRequest(path)
+    if(account.password !== currentPassword) throw new Error("your current password is incorrect.try again")
+    if(newPassword.length<6) throw new Error("password must be at least 6 characters")
+    if(newPassword!==confirmPassword) throw new Error("passwords are not maching.check again")
+      setCurrentPassword("")
+      setNewPassword("")
+      setConfirmPassword("")
+      await apiRequest(path,{
+        method:"PATCH",
+        body:JSON.stringify({password:newPassword})
+      });
+      toast.success("password updated")
+    }catch(error){
+      toast.error(error.message || "can't change the password")
+    }
+  }
+  
   const handleLogout = () => {
     toast(
       (t) => (
@@ -66,27 +86,6 @@ export default function Profile() {
     );
   };
 
-  const accountLinks = [
-    {
-      title: "My Wishlist",
-      description: "View your favourite chocolates",
-      icon: Heart,
-      path: "/wishlist",
-    },
-    {
-      title: "My Cart",
-      description: "Continue with your shopping",
-      icon: ShoppingCart,
-      path: "/cart",
-    },
-    {
-      title: "Account Settings",
-      description: "Manage your preferences",
-      icon: Settings,
-      path: "/settings",
-    },
-  ];
-
   return (
     <div className="min-h-screen bg-[#100906] px-5 pb-20 pt-32 text-white">
       <div className="mx-auto max-w-6xl">
@@ -102,7 +101,7 @@ export default function Profile() {
           </h1>
 
           <p className="mt-3 text-gray-400">
-            Manage your account and explore your chocolate favourites.
+            View your personal information and profile status.
           </p>
         </div>
 
@@ -148,9 +147,7 @@ export default function Profile() {
         </div>
 
         {/* Account Information */}
-        <div className="mt-10 grid gap-8 lg:grid-cols-3">
-
-          <div className="rounded-2xl border border-white/10 bg-[#1C120D] p-7 lg:col-span-1">
+        <section className="mt-10 rounded-2xl border border-white/10 bg-[#1C120D] p-6 md:p-7">
             <div className="mb-6 flex items-center gap-3">
               <UserRound className="text-amber-500" size={24} />
               <h3 className="text-xl font-semibold">
@@ -158,7 +155,7 @@ export default function Profile() {
               </h3>
             </div>
 
-            <div className="space-y-5">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               <div>
                 <p className="mb-1 text-xs uppercase tracking-wider text-gray-500">
                   Full Name
@@ -182,62 +179,26 @@ export default function Profile() {
                 </p>
               </div>
             </div>
-          </div>
-
-          {/* Account Links */}
-          <div className="lg:col-span-2">
-            <h3 className="mb-5 text-2xl font-bold">
-              Your <span className="text-amber-500">Account</span>
-            </h3>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {accountLinks.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <Link
-                    key={item.title}
-                    to={item.path}
-                    className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-[#1C120D] p-5 transition duration-300 hover:-translate-y-1 hover:border-amber-500/50 hover:bg-[#28180F]"
-                  >
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500 transition group-hover:bg-amber-500 group-hover:text-black">
-                      <Icon size={23} />
-                    </div>
-
-                    <div className="flex-1">
-                      <h4 className="font-semibold">
-                        {item.title}
-                      </h4>
-                      <p className="mt-1 text-xs text-gray-400">
-                        {item.description}
-                      </p>
-                    </div>
-
-                    <ArrowRight
-                      size={18}
-                      className="text-gray-500 transition group-hover:translate-x-1 group-hover:text-amber-500"
-                    />
-                  </Link>
-                );
-              })}
-
-              {/* Orders */}
-              <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#1C120D] p-5 opacity-80">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500">
-                  <Package size={23} />
-                </div>
-
-                <div>
-                  <h4 className="font-semibold">My Orders</h4>
-                  <p className="mt-1 text-xs text-gray-400">
-                    Order history coming soon
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
+        </section>
+       <form onSubmit={savePassword}>
+        <h3>change password</h3><br></br>
+        <input required type="password" placeholder="Enter Your Current Password"
+        value={currentPassword} onChange={(e)=>setCurrentPassword(e.target.value)}
+        />
+        <br></br>
+        <br></br>
+        <input required type="password" placeholder="Enter Your New Password"
+        value={newPassword} onChange={(a)=>setNewPassword(a.target.value)}
+        />
+        <br></br>
+        <br></br>
+        <input required type="password" placeholder="Re-ender the Password"
+        value={confirmPassword} onChange={(i)=>setConfirmPassword(i.target.value)}   
+        />
+        <br></br>
+        <br></br>
+        <button type="submit">submit</button>
+       </form>
         {/* Bottom Banner */}
         <div className="mt-10 rounded-2xl border border-amber-500/20 bg-gradient-to-r from-[#3B2113] to-[#1D100A] p-8 text-center">
           <h3 className="text-2xl font-bold">

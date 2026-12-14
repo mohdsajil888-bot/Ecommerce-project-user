@@ -10,7 +10,6 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./Home";
 import Shop from "./pages/Shop";
 import About from "./pages/About";
-import Collections from "./pages/Collections";
 import Contact from "./pages/Contact";
 import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
@@ -30,7 +29,6 @@ import AdminProducts from "./admin/pages/AdminProducts";
 import DeletedProducts from "./admin/pages/DeletedProducts";
 import AdminUsers from "./admin/pages/AdminUsers";
 import AdminOrders from "./admin/pages/AdminOrders";
-import AdminSettings from "./admin/pages/AdminSettings";
 import AdminProfile from "./admin/pages/AdminProfile";
 import { selectAuthUser } from "./features/auth/authSlice";
 import useBlockCheck from "./hooks/useBlockCheck";
@@ -146,15 +144,6 @@ export default function App() {
           element={
             <StorefrontRoute>
               <About />
-            </StorefrontRoute>
-          }
-        />
-
-        <Route
-          path="/collections"
-          element={
-            <StorefrontRoute>
-              <Collections />
             </StorefrontRoute>
           }
         />
@@ -284,11 +273,6 @@ export default function App() {
             <Route
               path="orders"
               element={<AdminOrders />}
-            />
-
-            <Route
-              path="settings"
-              element={<AdminSettings />}
             />
 
             <Route
